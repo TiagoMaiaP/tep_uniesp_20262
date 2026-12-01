@@ -8,8 +8,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME = "Tiago Maia Porpino"       # preencha com seu nome completo
+MATRICULA = "2026211510460"  # preencha com sua matrícula
 
 
 # ---------------------------------------------------------------------------
@@ -21,7 +21,31 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # ---------------------------------------------------------------------------
 
 resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
+Na lista seria tipo uma fila numerada, acessando os itens pela ordem em que estão
+
+No dicionário, você acessa um valor diretamente pelo nome da chave, independente da posição
+
+Quando usar:
+
+Utilizaria uma lista quando a ordem importa, por exemplo, uma lista de tarefas a serem feitas no dia, ordenando pela prioridade ou urgência.
+
+Utilizaria um dicionário quando a ordem de prioridade por exemplo, não importa, cada dado tem um identificador e eu busco a informação diretamente pelo ID, por exemplo.
+
+Lista:
+
+tarefas = ["Revisar relatório", "Enviar e-mail", "Atualizar planilha"]
+print(tarefas[0])
+
+- Aqui, iria imprimir por exemplo, uma lista de tarefas a serem realizadas no dia.
+
+Dicionário:
+
+produto = {
+    "nome": "RX 9060 XT",
+    "preco": 3699.99,
+    "em_estoque": True,
+}
+print(produto["preco"])
 """
 
 
@@ -54,7 +78,34 @@ Escreva sua resposta aqui, substituindo este texto.
 
 def alunos_aprovados(alunos, media_minima=6.0):
     # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    aprovados = []
+
+    for aluno in alunos:
+        notas = aluno["notas"]
+
+        soma = 0.0
+        quantidade = 0
+        for nota in notas:
+            soma = soma + nota
+            quantidade = quantidade + 1
+
+        if quantidade > 0:
+            media = soma / quantidade
+            if media >= media_minima:
+                aprovados.append(aluno["nome"])
+
+    total = 0
+    for _ in aprovados:
+        total = total + 1
+
+    for i in range(total):
+        for j in range(0, total - i - 1):
+            if aprovados[j] > aprovados[j + 1]:
+                aux = aprovados[j]
+                aprovados[j] = aprovados[j + 1]
+                aprovados[j + 1] = aux
+
+    return aprovados
 
 
 # ---------------------------------------------------------------------------
